@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Attendance Tracker</title>
+<link rel="stylesheet" href="https://pyscript.net/releases/2025.7.3/core.css" />
+<script type="module" src="https://pyscript.net/releases/2025.7.3/core.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<py-config> 
+packages = ["numpy", "matplotlib"]
+</py-config>
+<style>
+body{
+    font-family: "Segoe UI";
+    background: url('https://images.pexels.com/photos/2387532/pexels-photo-2387532.jpeg') center/cover no-repeat fixed;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.container-box {
+    width: 450px;
+    background: rgba(0, 0, 0, 0.85);
+    padding: 25px;
+    border-radius: 12px;
+    color: white;
+}
+h4 {
+    color: #ffffff73;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+button {
+    width: 100%;
+    padding: 8px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.btn-primary {
+    background-color: #2e5b80;
+    border: none;
+}
+.btn-primary:hover {
+    background-color: #2e5b80;
+}
+.btn-success {
+    background-color: #2a5b5b;
+    border: none;
+}
+.btn-success:hover {
+    background-color: #2a5b5b;
+}
+#output {
+    margin-top: 15px;
+}
+</style>
+</head>
+<body>
+<div class="container-box">
+    <h4 class="text-center">Attendance Tracker</h4>
+
+    <select id="day" class="form-control mb-2">
+        <option>Monday</option>
+        <option>Tuesday</option>
+        <option>Wednesday</option>
+        <option>Thursday</option>
+        <option>Friday</option>
+    </select>
+
+    <input id="absences" type="number" class="form-control mb-2" placeholder="Enter absences">
+    <button class="btn btn-primary mb-2" py-click="save">Submit</button>
+    <button class="btn btn-success" py-click="show_graph">Show Graph</button>
+    <div id="output"></div>
+</div>
+
+<script type="py" src="main.py"></script>
+</body>
+</html>
